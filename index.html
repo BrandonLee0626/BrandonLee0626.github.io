@@ -1,1011 +1,544 @@
-<!DOCTYPE HTML>
-<!--
-	Strata by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Brandon Minjae Lee</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<style>
-			/* Smooth scroll */
-			html { scroll-behavior: smooth; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brandon Minjae Lee</title>
+  <meta name="description" content="Brandon Minjae Lee — Integrated BS/MS/Ph.D Student in Computer Engineering at DGIST, CoRE-AI Lab. Researching Lifelong Learning in Robotics, Continual Merging, Machine Unlearning, and Embodied AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme-preference');
+      var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/swiss.css" />
+</head>
+<body>
 
-			/* Nav bar */
-			#navbar {
-				position: fixed;
-				top: 0;
-				left: 35%;
-				width: calc(100% - 35%);
-				z-index: 200;
-				background: rgba(255, 255, 255, 0.97);
-				backdrop-filter: blur(6px);
-				-webkit-backdrop-filter: blur(6px);
-				border-bottom: 1px solid #efefef;
-				display: flex;
-				align-items: center;
-				padding: 0 3em;
-				transition: left 0.35s ease, width 0.35s ease;
-			}
-			#navbar a {
-				display: inline-block;
-				padding: 0.9em 1em;
-				font-size: 0.72em;
-				font-weight: 600;
-				letter-spacing: 0.15em;
-				text-transform: uppercase;
-				color: #bbb;
-				text-decoration: none;
-				border-bottom: 2px solid transparent;
-				transition: color 0.25s, border-color 0.25s;
-			}
-			#navbar a.active {
-				color: #49bf9d;
-				border-bottom-color: #49bf9d;
-			}
-			@media (hover: hover) and (pointer: fine) {
-				#navbar a:hover { color: #49bf9d; border-bottom-color: #49bf9d; }
-			}
+  <!-- Permanently Fixed Top Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#about" class="site-brand">Brandon Minjae Lee</a>
 
-			/* Sidebar + main transitions */
-			#header {
-				transition: width 0.35s ease, padding 0.35s ease;
-			}
-			#header .image.avatar {
-				transition: width 0.35s ease, margin-bottom 0.35s ease;
-			}
-			#header h1 {
-				transition: font-size 0.35s ease, line-height 0.35s ease, opacity 0.35s ease;
-			}
-			#main {
-				transition: margin-left 0.35s ease, width 0.35s ease, opacity 0.3s ease;
-			}
-			body.page-in  #main { opacity: 0; }
-			body.page-out #main { opacity: 0; pointer-events: none; }
+      <nav id="index-nav" class="index-nav" aria-label="Primary navigation">
+        <div id="index-pill" class="index-pill"></div>
+        <a href="#about"        class="index-link active">About</a>
+        <a href="#experience"   class="index-link">Experience</a>
+        <a href="#publications" class="index-link">Publications</a>
+        <a href="#education"    class="index-link">Education</a>
+        <a href="#awards"       class="index-link">Awards</a>
+        <a href="#news"         class="index-link">News</a>
+        <a href="#contact"      class="index-link">Contact</a>
+      </nav>
 
-			body.no-transition *, body.no-transition *::before, body.no-transition *::after {
-				transition: none !important;
-			}
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
 
-			/* Shrunk state — sidebar narrows, main expands */
-			body.shrunk #header {
-				width: 18%;
-				padding: 3.5em 1.8em;
-			}
-			body.shrunk #header .image.avatar {
-				width: 3.2em;
-				margin-bottom: 0.5em;
-			}
-			body.shrunk #header h1 {
-				font-size: 0.8em;
-				line-height: 1.45em;
-				opacity: 0.7;
-			}
-			body.shrunk #main {
-				margin-left: 18%;
-				width: calc(100% - 18%);
-				max-width: none;
-				padding: 8em max(2em, calc((100% - 72em) / 2)) 4em;
-			}
-			body.shrunk #navbar {
-				left: 18%;
-				width: calc(100% - 18%);
-			}
+    <nav class="mobile-nav" aria-label="Mobile section navigation">
+      <div class="mobile-nav-inner">
+        <a href="#about"        class="mob-link active">About</a>
+        <a href="#experience"   class="mob-link">Experience</a>
+        <a href="#publications" class="mob-link">Publications</a>
+        <a href="#education"    class="mob-link">Education</a>
+        <a href="#awards"       class="mob-link">Awards</a>
+        <a href="#news"         class="mob-link">News</a>
+        <a href="#contact"      class="mob-link">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-			/* Publication card hover overlay */
-			a.pub-card {
-				position: relative;
-				overflow: hidden;
-				display: block;
-			}
-			a.pub-card img {
-				display: block;
-				width: 100%;
-				transition: transform 0.4s ease;
-			}
-			a.pub-card:hover img {
-				transform: scale(1.05);
-			}
-			.pub-overlay {
-				position: absolute;
-				inset: 0;
-				background: rgba(73, 191, 157, 0.88);
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				opacity: 0;
-				transition: opacity 0.35s ease;
-			}
-			a.pub-card:hover .pub-overlay {
-				opacity: 1;
-			}
-			.pub-overlay span {
-				color: #fff;
-				font-size: 0.85em;
-				font-weight: 700;
-				letter-spacing: 0.18em;
-				text-transform: uppercase;
-				border: 2px solid rgba(255, 255, 255, 0.85);
-				padding: 0.5em 1.3em;
-				border-radius: 4px;
-			}
+  <!-- Main Swiss Container -->
+  <main class="site-main">
 
-			/* Experience entries */
-			.exp-list { margin-bottom: 1.5em; }
-			.exp-item {
-				display: flex;
-				justify-content: space-between;
-				align-items: flex-start;
-				padding: 1.2em 0;
-				border-bottom: 1px solid #f0f0f0;
-			}
-			.exp-item:first-child { padding-top: 0.3em; }
-			.exp-item:last-child { border-bottom: none; padding-bottom: 0; }
-			.exp-info strong { display: block; color: #555; margin-bottom: 0.2em; }
-			.exp-info .exp-role { display: block; font-style: italic; color: #666; font-size: 0.95em; margin-bottom: 0.15em; }
-			.exp-info .exp-detail { display: block; font-size: 0.88em; color: #999; }
-			.exp-meta { text-align: right; font-size: 0.85em; color: #888; white-space: nowrap; flex-shrink: 0; margin-left: 2em; line-height: 1.6; }
+    <!-- 01 / ABOUT -->
+    <section id="about" data-section-label="About" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">01 / About</span>
+          <div class="profile-frame">
+            <img src="images/profile.JPG" alt="Brandon Minjae Lee" />
+          </div>
+        </div>
 
-			/* Restore br in header h1 on all mobile sizes */
-			@media screen and (max-width: 980px) {
-				#header h1 br { display: inline !important; }
-			}
+        <div>
+          <h1 class="hero-headline">
+            Dedicated to advancing Lifelong Learning in Robotics.
+          </h1>
+          <p class="hero-bio">
+            Integrated BS/MS/Ph.D student in Computer Engineering at
+            <a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer">DGIST</a>,
+            conducting research at the
+            <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank" rel="noopener noreferrer">CoRE-AI Lab</a>
+            under the guidance of
+            <a href="https://jinhyun-so.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jinhyun So</a>.
+            Driven by the goal of creating robots that learn, adapt, and evolve throughout their entire operational lifespan.
+          </p>
 
-			/* Mobile: navbar full-width, disable shrunk sidebar, no animations */
-			@media screen and (max-width: 980px) {
-				#navbar {
-					left: 0 !important;
-					width: 100% !important;
-					padding: 0 1.5em;
-					overflow-x: auto;
-					-webkit-overflow-scrolling: touch;
-				}
-				/* Prevent parallax JS from overriding background-position on mobile */
-				#header {
-					background-position: top left, center center !important;
-					background-size: auto, cover !important;
-				}
-				#header, #header .image.avatar, #header h1, #main, #navbar {
-					transition: none !important;
-				}
-				body.shrunk #header {
-					width: 100% !important;
-					padding: 6em 4em !important;
-				}
-				body.shrunk #header .image.avatar {
-					width: 6.25em !important;
-					margin-bottom: 1em !important;
-				}
-				body.shrunk #header h1 {
-					font-size: 1.75em !important;
-					line-height: 1.75em !important;
-					opacity: 1 !important;
-				}
-				body.shrunk #main {
-					margin-left: 0 !important;
-					width: 100% !important;
-					padding: 6em 4em !important;
-					max-width: none !important;
-				}
-			}
+          <div class="hero-actions">
+            <a href="assets/CV_BrandonMinjaeLee.pdf" download class="btn-primary">Download CV</a>
+            <a href="https://github.com/BrandonLee0626" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
+            <a href="mailto:leeminjae0626@dgist.ac.kr" class="btn-outline">Email</a>
+          </div>
+        </div>
+      </div>
 
-			/* Touch devices: always show pub overlay */
-			@media (hover: none) {
-				.pub-overlay {
-					opacity: 0.75;
-				}
-			}
+      <!-- Research Focus: 3-Card Geometric Bento -->
+      <div class="pillars-grid" aria-label="Research Interests">
+        <article class="pillar-card card-merge">
+          <div class="pillar-icon">
+            <svg width="40" height="26" viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <circle class="ring-l" cx="14" cy="13" r="8.5" stroke="currentColor" stroke-width="1.25" style="color:var(--fg-2)" />
+              <circle class="ring-r" cx="26" cy="13" r="8.5" stroke="currentColor" stroke-width="1.25" style="color:var(--fg)" />
+              <circle class="ring-core" cx="20" cy="13" r="2.2" fill="currentColor" style="color:var(--fg)" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="pillar-title">Model Plasticity</h2>
+            <p class="pillar-desc">Exploring Continual Merging to seamlessly integrate evolving knowledge.</p>
+          </div>
+        </article>
 
-			/* Small screens: compact nav, stack exp items */
-			@media screen and (max-width: 736px) {
-				#navbar {
-					padding: 0 0.75em;
-				}
-				#navbar a {
-					padding: 0.75em 0.6em;
-					font-size: 0.65em;
-				}
-				.exp-item {
-					flex-direction: column;
-				}
-				.exp-meta {
-					margin-left: 0;
-					margin-top: 0.3em;
-					text-align: left;
-					white-space: normal;
-				}
-			}
+        <article class="pillar-card card-unlearn">
+          <div class="pillar-icon">
+            <svg width="32" height="28" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+              <circle cx="6"  cy="5"  r="2" fill="currentColor" class="dot-keep" style="color:var(--fg)" />
+              <circle cx="16" cy="5"  r="2" fill="currentColor" class="dot-fade d1" style="color:var(--fg-2)" />
+              <circle cx="26" cy="5"  r="2" fill="currentColor" class="dot-keep" style="color:var(--fg)" />
+              <circle cx="6"  cy="14" r="2" fill="currentColor" class="dot-fade d2" style="color:var(--fg-2)" />
+              <circle cx="16" cy="14" r="2" fill="currentColor" class="dot-keep" style="color:var(--fg)" />
+              <circle cx="26" cy="14" r="2" fill="currentColor" class="dot-keep" style="color:var(--fg)" />
+              <circle cx="6"  cy="23" r="2" fill="currentColor" class="dot-keep" style="color:var(--fg)" />
+              <circle cx="16" cy="23" r="2" fill="currentColor" class="dot-keep" style="color:var(--fg)" />
+              <circle cx="26" cy="23" r="2" fill="currentColor" class="dot-fade d3" style="color:var(--fg-2)" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="pillar-title">Data Privacy &amp; Efficiency</h2>
+            <p class="pillar-desc">Investigating Machine Unlearning to ensure safe and adaptive AI memory.</p>
+          </div>
+        </article>
 
-			/* ── News Section ── */
-			.news-list { margin: 0; padding: 0; list-style: none; }
-			.news-item {
-				display: flex;
-				gap: 1.2em;
-				padding: 0.85em 0;
-				border-bottom: 1px solid #f0f0f0;
-				align-items: baseline;
-			}
-			.news-item:first-child { padding-top: 0.2em; }
-			.news-item:last-child { border-bottom: none; padding-bottom: 0; }
-			.news-item.hidden { display: none; }
-			.news-date {
-				font-size: 0.78em;
-				color: #bbb;
-				white-space: nowrap;
-				flex-shrink: 0;
-				min-width: 5.5em;
-				font-variant-numeric: tabular-nums;
-			}
-			.news-text {
-				font-size: 0.92em;
-				color: #666;
-				line-height: 1.55;
-			}
-			.news-text a { color: #49bf9d; text-decoration: none; }
-			.news-text a:hover { text-decoration: underline; }
-			.news-text a strong { color: inherit; }
-			.news-tag {
-				display: inline-block;
-				font-size: 0.7em;
-				font-weight: 600;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
-				padding: 0.15em 0.55em;
-				border-radius: 20px;
-				margin-right: 0.45em;
-				vertical-align: middle;
-				position: relative;
-				top: -0.05em;
-			}
-			.news-tag.paper    { background: #eef2ff; color: #5566bb; }
-			.news-tag.award    { background: #fff8e6; color: #c08800; }
-			.news-tag.talk     { background: #f0faf2; color: #3a8a5a; }
-			.news-tag.service  { background: #fdf0ff; color: #9955bb; }
-			.news-tag.misc     { background: #f5f5f5; color: #888; }
-			#news-toggle {
-				margin-top: 1.1em;
-				background: none;
-				border: 1px solid #ddd;
-				border-radius: 6px;
-				padding: 0.45em 1.2em;
-				font-size: 0.8em;
-				color: #999;
-				cursor: pointer;
-				transition: border-color 0.2s, color 0.2s;
-			}
-			#news-toggle:hover { border-color: #49bf9d; color: #49bf9d; }
+        <article class="pillar-card card-vla">
+          <div class="pillar-icon">
+            <svg width="38" height="32" viewBox="0 0 38 32" fill="none" aria-hidden="true">
+              <line x1="4" y1="28" x2="18" y2="28" stroke="currentColor" stroke-width="1.25" style="color:var(--fg-3)" />
+              <circle class="arm-target" cx="32" cy="9" r="3" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" style="color:var(--fg-2)" />
+              <g class="arm-upper">
+                <line x1="10" y1="28" x2="20" y2="15" stroke="currentColor" stroke-width="1.35" style="color:var(--fg)" />
+                <circle cx="10" cy="28" r="2.2" fill="currentColor" style="color:var(--fg)" />
+                <g class="arm-lower">
+                  <line x1="20" y1="15" x2="30" y2="11" stroke="currentColor" stroke-width="1.35" style="color:var(--fg)" />
+                  <circle cx="20" cy="15" r="2.1" fill="currentColor" style="color:var(--fg-2)" />
+                  <circle class="arm-tip" cx="30" cy="11" r="2" fill="currentColor" style="color:var(--fg)" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h2 class="pillar-title">Embodied AI</h2>
+            <p class="pillar-desc">Scaling Vision-Language-Action (VLA) models for real-world robotic applications.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-		</style>
-	</head>
-	<body class="is-preload">
-		<script>
-			var _t = sessionStorage.getItem('transition');
-			if (_t !== null) {
-				sessionStorage.removeItem('transition');
-				document.body.classList.add('no-transition');
-				// Don't restore shrunk state on mobile — background stays static
-				if (_t === 'shrunk' && window.innerWidth > 980) document.body.classList.add('shrunk');
-				document.body.classList.add('page-in');
-			}
-		</script>
+    <!-- 02 / EXPERIENCE -->
+    <section id="experience" data-section-label="Experience" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">02 / Experience</span>
+        </div>
 
-		<!-- Header -->
-			<header id="header">
-				<div class="inner">
-					<a href="#" class="image avatar"><img src="images/profile.JPG" alt="Brandon Minjae Lee" /></a>
-					<h1><strong>Brandon Minjae Lee</strong><br />
-					Integrated BS/MS/Ph.D Student<br />
-					<a href="https://www.dgist.ac.kr" target="_blank">DGIST</a> · <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank">CORE-AI Lab</a></h1>
-				</div>
-			</header>
+        <div class="section-stack">
+          <div>
+            <h2 class="subgroup-label">Research</h2>
+            <div class="glide-list" data-glide>
+              <div class="glide-pill"></div>
 
-		<!-- Nav Bar -->
-			<nav id="navbar">
-				<a href="#one">About</a>
-				<a href="#education">Education</a>
-				<a href="#experience">Experience</a>
-				<a href="#publications">Publications</a>
-				<a href="#awards">Awards</a>
-				<a href="#news">News</a>
-				<a href="#three">Contact</a>
-			</nav>
+              <div class="glide-item timeline-row">
+                <span class="row-date">Jul. – Sep. 2026</span>
+                <div>
+                  <div class="row-title"><a href="https://www.ucr.edu/" target="_blank" rel="noopener noreferrer">University of California, Riverside</a></div>
+                  <div class="row-detail-wrap">
+                    <div class="row-detail-inner">
+                      <div class="row-sub">
+                        <span class="detail-role">Visiting Researcher</span>
+                        <span>Advisor: <a href="https://basakguler.github.io/" target="_blank" rel="noopener noreferrer">Prof. Basak Guler</a></span>
+                        <span class="detail-muted">Riverside, CA, USA</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-		<!-- Main -->
-			<div id="main">
+              <div class="glide-item timeline-row">
+                <span class="row-date">Sep. 2024 – Present</span>
+                <div>
+                  <div class="row-title"><a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank" rel="noopener noreferrer">CoRE-AI Lab, DGIST</a></div>
+                  <div class="row-detail-wrap">
+                    <div class="row-detail-inner">
+                      <div class="row-sub">
+                        <span class="detail-role">Researcher</span>
+                        <span>Advisor: <a href="https://jinhyun-so.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jinhyun So</a></span>
+                        <span class="detail-muted">Daegu, South Korea</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-				<!-- About -->
-					<section id="one">
-						<header class="major">
-							<h2>About Me</h2>
-						</header>
-						<p>Dedicated to advancing the frontiers of Lifelong Learning in Robotics. Currently a researcher at DGIST's CORE AI Lab under the guidance of Prof. Jinhyun So.</p>
+              <div class="glide-item timeline-row">
+                <span class="row-date">Mar. – Aug. 2024</span>
+                <div>
+                  <div class="row-title"><a href="https://sites.google.com/view/iltl" target="_blank" rel="noopener noreferrer">ILT Lab, DGIST</a></div>
+                  <div class="row-detail-wrap">
+                    <div class="row-detail-inner">
+                      <div class="row-sub">
+                        <span class="detail-role">Undergraduate Researcher</span>
+                        <span>Advisor: <a href="https://dae-won-seo.github.io/" target="_blank" rel="noopener noreferrer">Prof. Daewon Seo</a></span>
+                        <span class="detail-muted">Daegu, South Korea</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-						<h3>Research Interests</h3>
-						<ul class="feature-icons">
-							<li class="icon solid fa-sync-alt"><strong> Model Plasticity</strong> — Exploring Continual Merging to seamlessly integrate evolving knowledge.</li>
-							<li class="icon solid fa-shield-alt"><strong> Data Privacy &amp; Efficiency</strong> — Investigating Machine Unlearning to ensure safe and adaptive AI memory.</li>
-							<li class="icon solid fa-robot"><strong> Embodied AI</strong> — Scaling Vision-Language-Action (VLA) models for real-world robotic applications.</li>
-						</ul>
-						<p><em>Driven by the goal of creating robots that learn, adapt, and evolve throughout their entire operational lifespan.</em></p>
-						<ul class="actions">
-							<li><a href="assets/CV_BrandonMinjaeLee.pdf" download class="button icon solid fa-download">Download CV</a></li>
-						</ul>
-					</section>
+          <div>
+            <h2 class="subgroup-label">Work</h2>
+            <div class="glide-list" data-glide>
+              <div class="glide-pill"></div>
 
-				<!-- Education -->
-					<section id="education">
-						<h2>Education</h2>
-						<div class="row">
-							<div class="col-12">
-								<h3>DGIST &mdash; Daegu Gyeongbuk Institute of Science and Technology</h3>
-								<p>
-									Integrated BS/MS/Ph.D in Computer Engineering &nbsp;·&nbsp; Jul. 2026 – Present<br />
-									Bachelor of Science in Computer Engineering &nbsp;·&nbsp; 2023 – Jun. 2026<br />
-									GPA: 3.93 / 4.30 &nbsp;·&nbsp; Daegu, South Korea
-								</p>
-							</div>
-						</div>
-					</section>
+              <div class="glide-item timeline-row">
+                <span class="row-date">Oct. 2025 – Present</span>
+                <div>
+                  <div class="row-title"><a href="https://univa.ai/" target="_blank" rel="noopener noreferrer">UNIVA</a></div>
+                  <div class="row-detail-wrap">
+                    <div class="row-detail-inner">
+                      <div class="row-sub">
+                        <span class="detail-role">Full-time Intern, AI Team · Oct. 2026 – Present</span>
+                        <span>Part-time Intern, AI Team · Oct. 2025 – Jun. 2026</span>
+                        <span class="detail-muted"><a href="https://univa.ai/" target="_blank" rel="noopener noreferrer">univa.ai</a> · Daegu, South Korea</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-				<!-- Experience -->
-					<section id="experience">
-						<h2>Experience</h2>
+    <!-- PUBLICATIONS (Auto-hidden when publications.js is empty; sections re-index automatically) -->
+    <section id="publications" data-section-label="Publications" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">03 / Publications</span>
+        </div>
 
-						<h3>Research</h3>
-						<div class="exp-list">
-							<div class="exp-item">
-								<div class="exp-info">
-									<strong>University of California, Riverside</strong>
-									<span class="exp-role">Visiting Researcher</span>
-									<span class="exp-detail">Advisor: <a href="https://basakguler.github.io/" target="_blank">Prof. Basak Guler</a></span>
-								</div>
-								<div class="exp-meta">Jul. – Sep. 2026<br />Riverside, CA, USA</div>
-							</div>
-							<div class="exp-item">
-								<div class="exp-info">
-									<strong>CORE AI Lab, DGIST</strong>
-									<span class="exp-role">Undergraduate Researcher</span>
-									<span class="exp-detail">Advisor: Prof. Jinhyun So</span>
-								</div>
-								<div class="exp-meta">Sep. 2024 – Present<br />Daegu, South Korea</div>
-							</div>
-							<div class="exp-item">
-								<div class="exp-info">
-									<strong>ILT Lab, DGIST</strong>
-									<span class="exp-role">Undergraduate Researcher</span>
-									<span class="exp-detail">Advisor: Prof. Daewon Seo</span>
-								</div>
-								<div class="exp-meta">Mar. – Aug. 2024<br />Daegu, South Korea</div>
-							</div>
-						</div>
+        <div id="pub-list" class="pub-list"></div>
+      </div>
+    </section>
 
-						<h3>Work</h3>
-						<div class="exp-list">
-							<div class="exp-item">
-								<div class="exp-info">
-									<strong>UNIVA</strong>
-									<span class="exp-role">Full-time Intern, AI Team &nbsp;·&nbsp; Oct. 2026 – Present</span>
-									<span class="exp-role">Part-time Intern, AI Team &nbsp;·&nbsp; Oct. 2025 – Jun. 2026</span>
-									<span class="exp-detail"><a href="https://univa.ai/" target="_blank">univa.ai</a></span>
-								</div>
-								<div class="exp-meta">Oct. 2025 – Present<br />Daegu, South Korea</div>
-							</div>
-						</div>
-					</section>
+    <!-- EDUCATION -->
+    <section id="education" data-section-label="Education" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">04 / Education</span>
+        </div>
 
-				<!-- Publications -->
-					<section id="publications">
-						<h2>Publications</h2>
-						<div class="row" id="pub-grid"></div>
-					</section>
+        <div class="glide-list" data-glide>
+          <div class="glide-pill"></div>
 
-				<!-- Awards -->
-					<section id="awards">
-						<h2>Honors &amp; Awards</h2>
-						<div class="exp-list">
-							<div class="exp-item">
-								<div class="exp-info">
-									<strong>Kiturami Scholarship</strong>
-									<span class="exp-detail"><a href="https://kfoc.or.kr/" target="_blank">Kiturami Foundation</a>, South Korea</span>
-								</div>
-								<div class="exp-meta">Jul. 2026</div>
-							</div>
-							<div class="exp-item">
-								<div class="exp-info">
-									<strong>DGIST President's Fellowship (DPF)</strong>
-									<span class="exp-detail">DGIST, Daegu, South Korea</span>
-								</div>
-								<div class="exp-meta">Jun. 2024 – Present</div>
-							</div>
-						</div>
-					</section>
+          <div class="glide-item timeline-row">
+            <span class="row-date">Jul. 2026 – Present</span>
+            <div>
+              <div class="row-title"><a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer">DGIST</a> — Integrated BS/MS/Ph.D in Computer Engineering</div>
+              <div class="row-detail-wrap">
+                <div class="row-detail-inner">
+                  <div class="row-sub">
+                    <span>Daegu Gyeongbuk Institute of Science and Technology</span>
+                    <span><a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank" rel="noopener noreferrer">CoRE-AI Lab</a> · Advisor: <a href="https://jinhyun-so.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jinhyun So</a></span>
+                    <span class="detail-muted">Daegu, South Korea</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-				<!-- News -->
-					<section id="news">
-						<h2>News</h2>
-						<ul class="news-list" id="news-list">
-							<li class="news-item">
-								<span class="news-date">Oct. 2026</span>
-								<span class="news-text"><span class="news-tag misc">Misc</span>Rejoined <a href="https://univa.ai/" target="_blank"><strong>UNIVA</strong></a> as a Full-time Intern on the AI Team.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Jul. 2026</span>
-								<span class="news-text"><span class="news-tag award">Award</span>Received the <strong>Kiturami Scholarship</strong>.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Jul. 2026</span>
-								<span class="news-text"><span class="news-tag award">Award</span>Selected for the <strong>DGIST DURA program</strong> — visiting <a href="https://basakguler.github.io/" target="_blank">Prof. Basak Guler</a>'s lab at the <strong>University of California, Riverside</strong> for 2 months.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Jul. 2026</span>
-								<span class="news-text"><span class="news-tag misc">Misc</span>Converted to <strong>Joint BS–MS–Ph.D</strong> program at DGIST, continuing research at <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank">CORE-AI Lab</a>.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Oct. 2025</span>
-								<span class="news-text"><span class="news-tag misc">Misc</span>Joined <a href="https://univa.ai/" target="_blank"><strong>UNIVA</strong></a> as a Part-time Intern on the AI Team.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Sep. 2024</span>
-								<span class="news-text"><span class="news-tag misc">Misc</span>Joined <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank"><strong>CORE-AI Lab</strong></a> as an undergraduate researcher.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Jun. 2024</span>
-								<span class="news-text"><span class="news-tag award">Award</span>Received the <strong>DGIST President's Fellowship (DPF)</strong>.</span>
-							</li>
-							<li class="news-item">
-								<span class="news-date">Mar. 2024</span>
-								<span class="news-text"><span class="news-tag misc">Misc</span>Joined <strong>ILT Lab, DGIST</strong> as an undergraduate researcher under Prof. Daewon Seo.</span>
-							</li>
-						</ul>
-						<button id="news-toggle" onclick="toggleNews()" style="display:none">Show more</button>
-					</section>
+          <div class="glide-item timeline-row">
+            <span class="row-date">2023 – Jun. 2026</span>
+            <div>
+              <div class="row-title"><a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer">DGIST</a> — Bachelor of Science in Computer Engineering</div>
+              <div class="row-detail-wrap">
+                <div class="row-detail-inner">
+                  <div class="row-sub">
+                    <span>Daegu Gyeongbuk Institute of Science and Technology</span>
+                    <span>GPA: 3.93 / 4.30</span>
+                    <span class="detail-muted">Daegu, South Korea</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-				<!-- Three -->
-					<section id="three">
-						<h2>Get In Touch</h2>
-						<p>Feel free to reach out for research collaborations, questions, or just to say hello. I am always open to new ideas and opportunities.</p>
-						<div class="row">
-							<div class="col-8 col-12-small">
-								<form method="post" action="https://formspree.io/f/mbdwzvlq">
-									<div class="row gtr-uniform gtr-50">
-										<div class="col-6 col-12-xsmall"><input type="text" name="name" id="name" placeholder="Name" /></div>
-										<div class="col-6 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Email" /></div>
-										<div class="col-12"><textarea name="message" id="message" placeholder="Message" rows="4"></textarea></div>
-									</div>
-									<ul class="actions" style="margin-top: 1em;">
-										<li><input type="submit" value="Send Message" /></li>
-									</ul>
-								</form>
-							</div>
-							<div class="col-4 col-12-small">
-								<ul class="labeled-icons">
-									<li>
-										<h3 class="icon solid fa-home"><span class="label">Address</span></h3>
-										DGIST<br />
-										Daegu, South Korea
-									</li>
-									<li>
-										<h3 class="icon solid fa-mobile-alt"><span class="label">Phone</span></h3>
-										+82 10-2784-0626
-									</li>
-									<li>
-										<h3 class="icon solid fa-envelope"><span class="label">Email</span></h3>
-										<a href="mailto:leeminjae0626@dgist.ac.kr">leeminjae0626@dgist.ac.kr</a>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</section>
+    <!-- AWARDS -->
+    <section id="awards" data-section-label="Awards" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">05 / Awards</span>
+        </div>
 
-				<!-- Four -->
-				<!--
-					<section id="four">
-						<h2>Elements</h2>
+        <div class="glide-list" data-glide>
+          <div class="glide-pill"></div>
 
-						<section>
-							<h4>Text</h4>
-							<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-							This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-							This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-							<hr />
-							<header>
-								<h4>Heading with a Subtitle</h4>
-								<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-							</header>
-							<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-							<header>
-								<h5>Heading with a Subtitle</h5>
-								<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-							</header>
-							<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-							<hr />
-							<h2>Heading Level 2</h2>
-							<h3>Heading Level 3</h3>
-							<h4>Heading Level 4</h4>
-							<h5>Heading Level 5</h5>
-							<h6>Heading Level 6</h6>
-							<hr />
-							<h5>Blockquote</h5>
-							<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-							<h5>Preformatted</h5>
-							<pre><code>i = 0;
+          <div class="glide-item timeline-row">
+            <span class="row-date">Jul. 2026</span>
+            <div>
+              <div class="row-title"><a href="https://kfoc.or.kr/" target="_blank" rel="noopener noreferrer">Kiturami Scholarship</a></div>
+              <div class="row-detail-wrap">
+                <div class="row-detail-inner">
+                  <div class="row-sub">
+                    <span><a href="https://kfoc.or.kr/" target="_blank" rel="noopener noreferrer">Kiturami Foundation</a></span>
+                    <span class="detail-muted">South Korea</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-while (!deck.isInOrder()) {
-print 'Iteration ' + i;
-deck.shuffle();
-i++;
-}
+          <div class="glide-item timeline-row">
+            <span class="row-date">Jun. 2024 – Present</span>
+            <div>
+              <div class="row-title">DGIST President's Fellowship (DPF)</div>
+              <div class="row-detail-wrap">
+                <div class="row-detail-inner">
+                  <div class="row-sub">
+                    <span><a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer">DGIST</a></span>
+                    <span class="detail-muted">Daegu, South Korea</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-						</section>
+    <!-- NEWS (Calm — no row hover highlight or dimming) -->
+    <section id="news" data-section-label="News" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">06 / News</span>
+        </div>
 
-						<section>
-							<h4>Lists</h4>
-							<div class="row">
-								<div class="col-6 col-12-xsmall">
-									<h5>Unordered</h5>
-									<ul>
-										<li>Dolor pulvinar etiam magna etiam.</li>
-										<li>Sagittis adipiscing lorem eleifend.</li>
-										<li>Felis enim feugiat dolore viverra.</li>
-									</ul>
-									<h5>Alternate</h5>
-									<ul class="alt">
-										<li>Dolor pulvinar etiam magna etiam.</li>
-										<li>Sagittis adipiscing lorem eleifend.</li>
-										<li>Felis enim feugiat dolore viverra.</li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-xsmall">
-									<h5>Ordered</h5>
-									<ol>
-										<li>Dolor pulvinar etiam magna etiam.</li>
-										<li>Etiam vel felis at lorem sed viverra.</li>
-										<li>Felis enim feugiat dolore viverra.</li>
-										<li>Dolor pulvinar etiam magna etiam.</li>
-										<li>Etiam vel felis at lorem sed viverra.</li>
-										<li>Felis enim feugiat dolore viverra.</li>
-									</ol>
-									<h5>Icons</h5>
-									<ul class="icons">
-										<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-										<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-										<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-										<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-										<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-										<li><a href="#" class="icon brands fa-tumblr"><span class="label">Tumblr</span></a></li>
-									</ul>
-								</div>
-							</div>
-							<h5>Actions</h5>
-							<ul class="actions">
-								<li><a href="#" class="button primary">Default</a></li>
-								<li><a href="#" class="button">Default</a></li>
-							</ul>
-							<ul class="actions small">
-								<li><a href="#" class="button primary small">Small</a></li>
-								<li><a href="#" class="button small">Small</a></li>
-							</ul>
-							<div class="row">
-								<div class="col-6 col-12-small">
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-small">
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary small">Small</a></li>
-										<li><a href="#" class="button small">Small</a></li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-small">
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary fit">Default</a></li>
-										<li><a href="#" class="button fit">Default</a></li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-small">
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary small fit">Small</a></li>
-										<li><a href="#" class="button small fit">Small</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
+        <div>
+          <div id="news-list" class="news-list">
+            <div class="news-row">
+              <span class="row-date">2026.10</span>
+              <span class="news-body">Rejoined <a href="https://univa.ai/" target="_blank" rel="noopener noreferrer"><strong>UNIVA</strong></a> as a Full-time Intern on the AI Team.</span>
+            </div>
 
-						<section>
-							<h4>Table</h4>
-							<h5>Default</h5>
-							<div class="table-wrapper">
-								<table>
-									<thead>
-										<tr>
-											<th>Name</th>
-											<th>Description</th>
-											<th>Price</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>Item One</td>
-											<td>Ante turpis integer aliquet porttitor.</td>
-											<td>29.99</td>
-										</tr>
-										<tr>
-											<td>Item Two</td>
-											<td>Vis ac commodo adipiscing arcu aliquet.</td>
-											<td>19.99</td>
-										</tr>
-										<tr>
-											<td>Item Three</td>
-											<td> Morbi faucibus arcu accumsan lorem.</td>
-											<td>29.99</td>
-										</tr>
-										<tr>
-											<td>Item Four</td>
-											<td>Vitae integer tempus condimentum.</td>
-											<td>19.99</td>
-										</tr>
-										<tr>
-											<td>Item Five</td>
-											<td>Ante turpis integer aliquet porttitor.</td>
-											<td>29.99</td>
-										</tr>
-									</tbody>
-									<tfoot>
-										<tr>
-											<td colspan="2"></td>
-											<td>100.00</td>
-										</tr>
-									</tfoot>
-								</table>
-							</div>
+            <div class="news-row">
+              <span class="row-date">2026.07</span>
+              <span class="news-body">Received the <a href="https://kfoc.or.kr/" target="_blank" rel="noopener noreferrer"><strong>Kiturami Scholarship</strong></a>.</span>
+            </div>
 
-							<h5>Alternate</h5>
-							<div class="table-wrapper">
-								<table class="alt">
-									<thead>
-										<tr>
-											<th>Name</th>
-											<th>Description</th>
-											<th>Price</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>Item One</td>
-											<td>Ante turpis integer aliquet porttitor.</td>
-											<td>29.99</td>
-										</tr>
-										<tr>
-											<td>Item Two</td>
-											<td>Vis ac commodo adipiscing arcu aliquet.</td>
-											<td>19.99</td>
-										</tr>
-										<tr>
-											<td>Item Three</td>
-											<td> Morbi faucibus arcu accumsan lorem.</td>
-											<td>29.99</td>
-										</tr>
-										<tr>
-											<td>Item Four</td>
-											<td>Vitae integer tempus condimentum.</td>
-											<td>19.99</td>
-										</tr>
-										<tr>
-											<td>Item Five</td>
-											<td>Ante turpis integer aliquet porttitor.</td>
-											<td>29.99</td>
-										</tr>
-									</tbody>
-									<tfoot>
-										<tr>
-											<td colspan="2"></td>
-											<td>100.00</td>
-										</tr>
-									</tfoot>
-								</table>
-							</div>
-						</section>
+            <div class="news-row">
+              <span class="row-date">2026.07</span>
+              <span class="news-body">Selected for the <strong>DGIST DURA program</strong> — visiting <a href="https://basakguler.github.io/" target="_blank" rel="noopener noreferrer">Prof. Basak Guler</a>'s lab at the <a href="https://www.ucr.edu/" target="_blank" rel="noopener noreferrer"><strong>University of California, Riverside</strong></a> for 2 months.</span>
+            </div>
 
-						<section>
-							<h4>Buttons</h4>
-							<ul class="actions">
-								<li><a href="#" class="button primary">Primary</a></li>
-								<li><a href="#" class="button">Default</a></li>
-							</ul>
-							<ul class="actions">
-								<li><a href="#" class="button large">Large</a></li>
-								<li><a href="#" class="button">Default</a></li>
-								<li><a href="#" class="button small">Small</a></li>
-							</ul>
-							<ul class="actions fit">
-								<li><a href="#" class="button primary fit">Fit</a></li>
-								<li><a href="#" class="button fit">Fit</a></li>
-							</ul>
-							<ul class="actions fit small">
-								<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-								<li><a href="#" class="button fit small">Fit + Small</a></li>
-							</ul>
-							<ul class="actions">
-								<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-								<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-							</ul>
-							<ul class="actions">
-								<li><span class="button primary disabled">Primary</span></li>
-								<li><span class="button disabled">Default</span></li>
-							</ul>
-						</section>
+            <div class="news-row">
+              <span class="row-date">2026.07</span>
+              <span class="news-body">Converted to <strong>Joint BS–MS–Ph.D</strong> program at <a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer">DGIST</a>, continuing research at <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank" rel="noopener noreferrer">CoRE-AI Lab</a>.</span>
+            </div>
 
-						<section>
-							<h4>Form</h4>
-							<form method="post" action="#">
-								<div class="row gtr-uniform gtr-50">
-									<div class="col-6 col-12-xsmall">
-										<input type="text" name="demo-name" id="demo-name" value="" placeholder="Name" />
-									</div>
-									<div class="col-6 col-12-xsmall">
-										<input type="email" name="demo-email" id="demo-email" value="" placeholder="Email" />
-									</div>
-									<div class="col-12">
-										<select name="demo-category" id="demo-category">
-											<option value="">- Category -</option>
-											<option value="1">Manufacturing</option>
-											<option value="1">Shipping</option>
-											<option value="1">Administration</option>
-											<option value="1">Human Resources</option>
-										</select>
-									</div>
-									<div class="col-4 col-12-small">
-										<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-										<label for="demo-priority-low">Low Priority</label>
-									</div>
-									<div class="col-4 col-12-small">
-										<input type="radio" id="demo-priority-normal" name="demo-priority">
-										<label for="demo-priority-normal">Normal Priority</label>
-									</div>
-									<div class="col-4 col-12-small">
-										<input type="radio" id="demo-priority-high" name="demo-priority">
-										<label for="demo-priority-high">High Priority</label>
-									</div>
-									<div class="col-6 col-12-small">
-										<input type="checkbox" id="demo-copy" name="demo-copy">
-										<label for="demo-copy">Email me a copy of this message</label>
-									</div>
-									<div class="col-6 col-12-small">
-										<input type="checkbox" id="demo-human" name="demo-human" checked>
-										<label for="demo-human">I am a human and not a robot</label>
-									</div>
-									<div class="col-12">
-										<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-									</div>
-									<div class="col-12">
-										<ul class="actions">
-											<li><input type="submit" value="Send Message" class="primary" /></li>
-											<li><input type="reset" value="Reset" /></li>
-										</ul>
-									</div>
-								</div>
-							</form>
-						</section>
+            <div class="news-row">
+              <span class="row-date">2025.10</span>
+              <span class="news-body">Joined <a href="https://univa.ai/" target="_blank" rel="noopener noreferrer"><strong>UNIVA</strong></a> as a Part-time Intern on the AI Team.</span>
+            </div>
 
-						<section>
-							<h4>Image</h4>
-							<h5>Fit</h5>
-							<div class="box alt">
-								<div class="row gtr-50 gtr-uniform">
-									<div class="col-12"><span class="image fit"><img src="images/fulls/05.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/01.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/02.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/03.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/04.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/05.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/06.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/03.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/02.jpg" alt="" /></span></div>
-									<div class="col-4"><span class="image fit"><img src="images/thumbs/01.jpg" alt="" /></span></div>
-								</div>
-							</div>
-							<h5>Left &amp; Right</h5>
-							<p><span class="image left"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-							<p><span class="image right"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-						</section>
+            <div class="news-row">
+              <span class="row-date">2024.09</span>
+              <span class="news-body">Joined <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank" rel="noopener noreferrer"><strong>CoRE-AI Lab</strong></a> as an undergraduate researcher under <a href="https://jinhyun-so.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jinhyun So</a>.</span>
+            </div>
 
-					</section>
-				-->
+            <div class="news-row">
+              <span class="row-date">2024.06</span>
+              <span class="news-body">Received the <strong>DGIST President's Fellowship (DPF)</strong>.</span>
+            </div>
 
-			</div>
+            <div class="news-row">
+              <span class="row-date">2024.03</span>
+              <span class="news-body">Joined <a href="https://sites.google.com/view/iltl" target="_blank" rel="noopener noreferrer"><strong>ILT Lab, DGIST</strong></a> as an undergraduate researcher under <a href="https://dae-won-seo.github.io/" target="_blank" rel="noopener noreferrer">Prof. Daewon Seo</a>.</span>
+            </div>
+          </div>
 
-		<!-- Footer -->
-			<footer id="footer">
-				<div class="inner">
-					<ul class="icons">
-						<li><a href="https://github.com/BrandonLee0626" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
-						<li><a href="mailto:leeminjae0626@dgist.ac.kr" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-					</ul>
-					<ul class="copyright">
-						<li>&copy; Brandon Minjae Lee</li>
-					</ul>
-				</div>
-			</footer>
+          <button id="news-toggle" class="text-toggle" type="button" style="display:none;">+ Show more</button>
+        </div>
+      </div>
+    </section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script>
-				// Kill parallax on mobile — runs after main.js attaches it
-				jQuery(window).on('load', function () {
-					if (window.innerWidth <= 980) {
-						jQuery(window).off('scroll.strata_parallax');
-						jQuery('#header').css('background-position', '');
-					}
-				});
-				jQuery(window).on('resize', function () {
-					if (window.innerWidth <= 980) {
-						jQuery(window).off('scroll.strata_parallax');
-						jQuery('#header').css('background-position', '');
-					}
-				});
-			</script>
-			<script src="assets/js/publications.js"></script>
-			<script>
-				(function () {
-					var LIMIT = 5;
-					var expanded = false;
-					var items = document.querySelectorAll('#news-list .news-item');
-					var btn = document.getElementById('news-toggle');
-					if (items.length > LIMIT) {
-						for (var i = LIMIT; i < items.length; i++) items[i].classList.add('hidden');
-						btn.style.display = '';
-					}
-					window.toggleNews = function () {
-						expanded = !expanded;
-						for (var i = LIMIT; i < items.length; i++) items[i].classList.toggle('hidden', !expanded);
-						btn.textContent = expanded ? 'Show less' : 'Show more';
-					};
-				})();
-			</script>
-			<script>
-				(function () {
-					var body = document.body;
+    <!-- CONTACT -->
+    <section id="contact" data-section-label="Contact" class="swiss-section reveal">
+      <div class="swiss-grid">
+        <div class="section-rail">
+          <span class="section-index">07 / Contact</span>
+        </div>
 
-					/* ── pub 뒤로가기 시 scroll target 복원 (hash 없이 이동) ── */
-					var scrollTarget = sessionStorage.getItem('scrollTarget');
-					if (scrollTarget) {
-						sessionStorage.removeItem('scrollTarget');
-						var targetEl = document.getElementById(scrollTarget);
-						if (targetEl) {
-							document.documentElement.style.scrollBehavior = 'auto';
-							targetEl.scrollIntoView();
-							document.documentElement.style.scrollBehavior = '';
-						}
-					}
+        <div>
+          <p class="contact-intro">
+            Feel free to reach out for research collaborations, questions, or just to say hello.
+            I am always open to new ideas and opportunities.
+          </p>
 
-					/* ── Fade-in + no-transition 해제 ── */
-					requestAnimationFrame(function () {
-						requestAnimationFrame(function () { body.classList.remove('page-in', 'no-transition'); });
-					});
+          <div class="contact-meta">
+            <div>
+              <div class="meta-item-label">Email</div>
+              <div class="meta-item-val">
+                <a href="mailto:leeminjae0626@dgist.ac.kr">leeminjae0626@dgist.ac.kr</a>
+              </div>
+            </div>
+            <div>
+              <div class="meta-item-label">GitHub</div>
+              <div class="meta-item-val">
+                <a href="https://github.com/BrandonLee0626" target="_blank" rel="noopener noreferrer">BrandonLee0626</a>
+              </div>
+            </div>
+            <div>
+              <div class="meta-item-label">Phone</div>
+              <div class="meta-item-val">+82 10-2784-0626</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Location</div>
+              <div class="meta-item-val"><a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer">DGIST</a> · Daegu, South Korea</div>
+            </div>
+          </div>
 
-					/* ── bfcache 복원 시 page-out 제거 + shrunk 재동기화 ── */
-					window.addEventListener('pageshow', function (e) {
-						if (e.persisted) {
-							body.classList.remove('page-out', 'page-in', 'no-transition');
-							body.classList.toggle('shrunk', window.scrollY > 80);
-						}
-					});
+          <form class="contact-form" method="post" action="https://formspree.io/f/mbdwzvlq">
+            <div class="form-row-2">
+              <input class="swiss-input" type="text" name="name" id="name" placeholder="Name" required />
+              <input class="swiss-input" type="email" name="email" id="email" placeholder="Email" required />
+            </div>
+            <textarea class="swiss-textarea" name="message" id="message" placeholder="Message" rows="4" required></textarea>
+            <div class="form-submit-row">
+              <button class="btn-primary" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
 
-					/* ── scroll-margin-top: navbar 실제 높이에 맞춤 ── */
-					var navbar = document.getElementById('navbar');
-					var header = document.getElementById('header');
-					var allSections = document.querySelectorAll('section[id]');
-					function updateScrollMargin() {
-						var h = navbar.offsetHeight + 'px';
-						allSections.forEach(function (s) { s.style.scrollMarginTop = h; });
-					}
-					function updateHeaderOffset() {
-						if (window.innerWidth <= 980) {
-							header.style.marginTop = navbar.offsetHeight + 'px';
-						} else {
-							header.style.marginTop = '';
-						}
-					}
-					updateScrollMargin();
-					updateHeaderOffset();
-					window.addEventListener('resize', function () { updateScrollMargin(); updateHeaderOffset(); });
+    <!-- Footer -->
+    <footer class="site-footer reveal">
+      <span>&copy; Brandon Minjae Lee</span>
+      <span>Daegu, South Korea</span>
+    </footer>
+  </main>
 
-					/* ── Sidebar shrink + active nav ── */
-					var links    = document.querySelectorAll('#navbar a');
-					var sections = Array.from(allSections);
+  <script src="assets/js/publications.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById('pub-list');
+      if (!list) return;
 
-					var navigatingToTop = false;
-					var navTimer = null;
+      if (!Array.isArray(window.PUBLICATIONS) || window.PUBLICATIONS.length === 0) {
+        return;
+      }
 
-					function clearNavFlag() {
-						navigatingToTop = false;
-						clearTimeout(navTimer);
-					}
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
 
-					window.addEventListener('scroll', function () {
-						if (window.innerWidth <= 980) {
-							body.classList.remove('shrunk');
-						} else if (navigatingToTop) {
-							body.classList.remove('shrunk');
-							if (window.scrollY <= 5) clearNavFlag();
-						} else {
-							body.classList.toggle('shrunk', window.scrollY > 80);
-						}
-						sessionStorage.setItem('shrunkState', body.classList.contains('shrunk') ? 'shrunk' : 'normal');
-						var offset = window.innerWidth <= 980 ? window.innerHeight / 2 : 100;
-						var scrollY = window.scrollY + offset;
-						var current = sections[0].id;
-						var atBottom = (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 10;
-						if (atBottom) {
-							current = sections[sections.length - 1].id;
-						} else {
-							sections.forEach(function (s) {
-								if (s.offsetTop <= scrollY) current = s.id;
-							});
-						}
-						links.forEach(function (a) {
-							a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-						});
-					}, { passive: true });
+      window.PUBLICATIONS.forEach(function (pub) {
+        var card = document.createElement('article');
+        card.className = 'pub-card';
 
-					/* ── 클릭: 즉시 active 반영 + hover sticky 방지 ── */
-					links.forEach(function (a) {
-						a.addEventListener('click', function () {
-							links.forEach(function (l) { l.classList.remove('active'); });
-							a.classList.add('active');
-							setTimeout(function () { a.blur(); }, 300);
+        var detailHref = 'pub/paper.html?id=' + encodeURIComponent(pub.id);
+        var thumbHtml = pub.thumb
+          ? '<a class="pub-thumb" href="' + detailHref + '">' +
+              '<img src="images/thumbs/' + escapeHtml(pub.thumb) + '" alt="' + escapeHtml(pub.title) + '" />' +
+            '</a>'
+          : '';
 
-							if (a.getAttribute('href') === '#' + sections[0].id) {
-								body.classList.remove('shrunk');
-								navigatingToTop = true;
-								clearTimeout(navTimer);
-								navTimer = setTimeout(clearNavFlag, 900);
-							}
-						});
-					});
+        var authorsHtml = escapeHtml(pub.authors).replace(
+          'Brandon Minjae Lee',
+          '<strong>Brandon Minjae Lee</strong>'
+        );
 
-					/* ── Generate publication cards ── */
-					var grid = document.getElementById('pub-grid');
-					PUBLICATIONS.forEach(function (pub) {
-						var thumbHtml = pub.thumb
-							? '<a href="pub/paper.html?id=' + pub.id + '" class="pub-card image fit">'
-							  + '<img src="images/thumbs/' + pub.thumb + '" alt="' + pub.title + '" />'
-							  + '<div class="pub-overlay"><span>View</span></div>'
-							  + '</a>'
-							: '';
-						var article = document.createElement('article');
-						article.className = 'col-6 col-12-small work-item';
-						article.innerHTML =
-							thumbHtml
-							+ '<h3><a href="pub/paper.html?id=' + pub.id + '">' + pub.title + '</a></h3>'
-							+ '<p>' + pub.authors.split(',')[0].trim()
-							  + (pub.authors.includes(',') ? ' et al.' : '')
-							  + ' &nbsp;·&nbsp; <em>' + pub.venue + '</em> &nbsp;·&nbsp; ' + pub.year + '</p>';
-						grid.appendChild(article);
-					});
+        var actions = '<a href="' + detailHref + '" class="action-chip">Details</a>';
+        var linkMap = { pdf: 'PDF', arxiv: 'arXiv', code: 'Code', poster: 'Poster' };
+        if (pub.links) {
+          Object.keys(linkMap).forEach(function (key) {
+            if (pub.links[key]) {
+              actions += '<a href="' + escapeHtml(pub.links[key]) + '" target="_blank" rel="noopener noreferrer" class="action-chip">' + linkMap[key] + '</a>';
+            }
+          });
+        }
+        if (pub.bibtex) {
+          actions += '<button type="button" class="action-chip bib-toggle-btn">BibTeX</button>';
+        }
 
-					/* ── Pub 링크 클릭: shrunk 상태 저장 + fade-out 후 이동 ── */
-					document.addEventListener('click', function (e) {
-						var link = e.target.closest('a[href*="pub/paper.html"]');
-						if (!link) return;
-						e.preventDefault();
-						var href = link.href;
-						sessionStorage.setItem('transition', body.classList.contains('shrunk') ? 'shrunk' : 'normal');
-						body.classList.add('page-out');
-						setTimeout(function () { window.location.href = href; }, 300);
-					});
-				})();
-			</script>
+        var bibHtml = pub.bibtex
+          ? '<div class="bib-drawer"><div class="bib-drawer-inner"><div class="bib-box">' +
+              '<div class="bib-header">' +
+                '<span class="section-index">BibTeX</span>' +
+                '<button type="button" class="action-chip bib-copy-btn">Copy</button>' +
+              '</div>' +
+              '<pre class="bib-pre">' + escapeHtml(pub.bibtex) + '</pre>' +
+            '</div></div></div>'
+          : '';
 
-	</body>
+        card.innerHTML =
+          '<div class="pub-card-top">' +
+            thumbHtml +
+            '<div class="pub-meta-wrap">' +
+              '<div class="pub-venue">' + escapeHtml(pub.venue) + ' · ' + escapeHtml(pub.year) + '</div>' +
+              '<h3 class="pub-title"><a href="' + detailHref + '">' + escapeHtml(pub.title) + '</a></h3>' +
+              '<p class="pub-authors">' + authorsHtml + '</p>' +
+              '<div class="pub-actions">' + actions + '</div>' +
+            '</div>' +
+          '</div>' +
+          bibHtml;
+
+        var bibBtn = card.querySelector('.bib-toggle-btn');
+        if (bibBtn) {
+          bibBtn.addEventListener('click', function () {
+            card.classList.toggle('bib-open');
+          });
+        }
+
+        var copyBtn = card.querySelector('.bib-copy-btn');
+        if (copyBtn && pub.bibtex) {
+          copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(pub.bibtex).then(function () {
+                copyBtn.textContent = 'Copied';
+                setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+              }).catch(function () {});
+            }
+          });
+        }
+
+        list.appendChild(card);
+      });
+    })();
+  </script>
+</body>
 </html>

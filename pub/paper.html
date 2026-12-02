@@ -1,300 +1,194 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Publication — Brandon Minjae Lee</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<style>
-			html { scroll-behavior: smooth; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Publication — Brandon Minjae Lee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme-preference');
+      var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/swiss.css" />
+</head>
+<body>
 
-			#navbar {
-				position: fixed; top: 0; left: 35%;
-				width: calc(100% - 35%);
-				z-index: 200;
-				background: rgba(255,255,255,0.97);
-				backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-				border-bottom: 1px solid #efefef;
-				display: flex; align-items: center; padding: 0 3em;
-				transition: left 0.5s ease, width 0.5s ease;
-			}
-			#navbar a {
-				display: inline-block; padding: 0.9em 1em;
-				font-size: 0.72em; font-weight: 600;
-				letter-spacing: 0.15em; text-transform: uppercase;
-				color: #bbb; text-decoration: none;
-				border-bottom: 2px solid transparent;
-				transition: color 0.25s, border-color 0.25s;
-			}
-			#navbar a.active { color: #49bf9d; border-bottom-color: #49bf9d; }
-			@media (hover: hover) and (pointer: fine) {
-				#navbar a:hover { color: #49bf9d; border-bottom-color: #49bf9d; }
-			}
+  <!-- Permanently Fixed Top Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="site-brand">Brandon Minjae Lee</a>
 
-			#header { transition: width 0.35s ease, padding 0.35s ease; }
-			#header .image.avatar { transition: width 0.35s ease, margin-bottom 0.35s ease; }
-			#header h1 { transition: font-size 0.35s ease, line-height 0.35s ease, opacity 0.35s ease; }
-			#main { transition: margin-left 0.35s ease, width 0.35s ease, opacity 0.3s ease; }
-			body.page-in  #main { opacity: 0; }
-			body.page-out #main { opacity: 0; pointer-events: none; }
+      <nav id="index-nav" class="index-nav" aria-label="Primary navigation">
+        <div id="index-pill" class="index-pill"></div>
+        <a href="../index.html#about"        class="index-link">About</a>
+        <a href="../index.html#experience"   class="index-link">Experience</a>
+        <a href="../index.html#publications" class="index-link active">Publications</a>
+        <a href="../index.html#education"    class="index-link">Education</a>
+        <a href="../index.html#awards"       class="index-link">Awards</a>
+        <a href="../index.html#news"         class="index-link">News</a>
+        <a href="../index.html#contact"      class="index-link">Contact</a>
+      </nav>
 
-			body.no-transition *, body.no-transition *::before, body.no-transition *::after {
-				transition: none !important;
-			}
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
 
-			body.shrunk #header { width: 18%; padding: 3.5em 1.8em; }
-			body.shrunk #header .image.avatar { width: 3.2em; margin-bottom: 0.5em; }
-			body.shrunk #header h1 { font-size: 0.8em; line-height: 1.45em; opacity: 0.7; }
-			body.shrunk #main {
-				margin-left: 18%;
-				width: calc(100% - 18%);
-				max-width: none;
-				padding: 8em max(2em, calc((100% - 72em) / 2)) 4em;
-			}
-			body.shrunk #navbar { left: 18%; width: calc(100% - 18%); }
+    <nav class="mobile-nav" aria-label="Mobile section navigation">
+      <div class="mobile-nav-inner">
+        <a href="../index.html#about"        class="mob-link">About</a>
+        <a href="../index.html#experience"   class="mob-link">Experience</a>
+        <a href="../index.html#publications" class="mob-link active">Publications</a>
+        <a href="../index.html#education"    class="mob-link">Education</a>
+        <a href="../index.html#awards"       class="mob-link">Awards</a>
+        <a href="../index.html#news"         class="mob-link">News</a>
+        <a href="../index.html#contact"      class="mob-link">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-			.back-link {
-				display: inline-block; margin-bottom: 1.5em;
-				font-size: 0.85em; color: #aaa; text-decoration: none;
-			}
-			.back-link:hover { color: #49bf9d; }
-			.pub-meta { color: #888; margin-bottom: 1.5em; font-size: 0.95em; line-height: 1.8; }
-			.pub-links { display: flex; gap: 0.6em; flex-wrap: wrap; margin-bottom: 2em; }
-			.pub-links a {
-				padding: 0.45em 1.1em; border: 1px solid #ddd; border-radius: 4px;
-				font-size: 0.8em; font-weight: 600; text-decoration: none; color: #666;
-				letter-spacing: 0.05em; transition: border-color 0.2s, color 0.2s;
-			}
-			.pub-links a:hover { border-color: #49bf9d; color: #49bf9d; }
-			.tldr {
-				background: #f9f9f9; border-left: 3px solid #49bf9d;
-				padding: 1em 1.2em; border-radius: 0 4px 4px 0; margin-bottom: 2em;
-			}
-			.tldr strong { color: #49bf9d; margin-right: 0.4em; }
-			pre {
-				background: #f4f4f4; padding: 1.2em; border-radius: 4px;
-				font-size: 0.8em; overflow-x: auto; line-height: 1.6;
-			}
-			#pub-not-found { color: #aaa; padding: 4em 0; }
+  <main class="site-main">
+    <div id="pub-content" class="reveal"></div>
 
-			@media screen and (max-width: 980px) {
-				#header h1 br { display: inline !important; }
-			}
+    <footer class="site-footer reveal">
+      <span>&copy; Brandon Minjae Lee</span>
+      <a href="../index.html#publications">← Publications</a>
+    </footer>
+  </main>
 
-			/* Mobile: navbar full-width, disable shrunk sidebar, no animations */
-			@media screen and (max-width: 980px) {
-				#navbar {
-					left: 0 !important;
-					width: 100% !important;
-					padding: 0 1.5em;
-					overflow-x: auto;
-					-webkit-overflow-scrolling: touch;
-				}
-				#header {
-					background-position: top left, center center !important;
-					background-size: auto, cover !important;
-				}
-				#header, #header .image.avatar, #header h1, #main, #navbar {
-					transition: none !important;
-				}
-				body.shrunk #header {
-					width: 100% !important;
-					padding: 6em 4em !important;
-				}
-				body.shrunk #header .image.avatar {
-					width: 6.25em !important;
-					margin-bottom: 1em !important;
-				}
-				body.shrunk #header h1 {
-					font-size: 1.75em !important;
-					line-height: 1.75em !important;
-					opacity: 1 !important;
-				}
-				body.shrunk #main {
-					margin-left: 0 !important;
-					width: 100% !important;
-					padding-top: 5em !important;
-					max-width: none !important;
-				}
-				body.shrunk #navbar {
-					left: 0 !important;
-					width: 100% !important;
-				}
-			}
+  <script src="../assets/js/publications.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    (function () {
+      var container = document.getElementById('pub-content');
+      if (!container) return;
 
-			/* Small screens: compact nav */
-			@media screen and (max-width: 736px) {
-				#navbar { padding: 0 0.75em; }
-				#navbar a { padding: 0.75em 0.6em; font-size: 0.65em; }
-			}
-		</style>
-	</head>
-	<body class="is-preload">
-		<script>
-			var _t = sessionStorage.getItem('transition');
-			if (_t !== null) {
-				sessionStorage.removeItem('transition');
-				document.body.classList.add('no-transition');
-				if (_t === 'shrunk') document.body.classList.add('shrunk');
-				document.body.classList.add('page-in');
-			} else {
-				/* 브라우저 앞으로가기 등 — shrunkState로 복원 */
-				var _s = sessionStorage.getItem('shrunkState');
-				if (_s === 'shrunk') {
-					document.body.classList.add('no-transition');
-					document.body.classList.add('shrunk');
-				}
-			}
-		</script>
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
 
-		<!-- Header -->
-		<header id="header">
-			<div class="inner">
-				<a href="../index.html" class="image avatar"><img src="../images/profile.JPG" alt="Brandon Minjae Lee" /></a>
-				<h1><strong>Brandon Minjae Lee</strong><br />
-				Undergraduate Researcher<br />
-				<a href="https://www.dgist.ac.kr" target="_blank">DGIST</a> · <a href="https://sites.google.com/view/distributed-ai-lab/home" target="_blank">CORE-AI Lab</a></h1>
-			</div>
-		</header>
+      var id = new URLSearchParams(window.location.search).get('id');
+      var pub = Array.isArray(window.PUBLICATIONS)
+        ? window.PUBLICATIONS.find(function (p) { return p.id === id; })
+        : null;
 
-		<!-- Nav Bar -->
-		<nav id="navbar">
-			<a href="../index.html#one">About</a>
-			<a href="../index.html#education">Education</a>
-			<a href="../index.html#experience">Experience</a>
-			<a href="../index.html#publications" class="active">Publications</a>
-			<a href="../index.html#awards">Awards</a>
-			<a href="../index.html#three">Contact</a>
-		</nav>
+      if (!pub) {
+        container.innerHTML =
+          '<a href="../index.html#publications" class="back-link">← Back to Publications</a>' +
+          '<p class="paper-empty">Publication not found.</p>';
+        return;
+      }
 
-		<!-- Main -->
-		<div id="main">
-			<section id="pub-content">
-				<p id="pub-not-found" style="display:none;">Publication not found.</p>
-			</section>
-		</div>
+      document.title = pub.title + ' — Brandon Minjae Lee';
 
-		<!-- Footer -->
-		<footer id="footer">
-			<div class="inner">
-				<ul class="icons">
-					<li><a href="https://github.com/BrandonLee0626" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
-					<li><a href="mailto:leeminjae0626@dgist.ac.kr" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-				</ul>
-				<ul class="copyright">
-					<li>&copy; Brandon Minjae Lee</li>
-				</ul>
-			</div>
-		</footer>
+      var authorsHtml = escapeHtml(pub.authors).replace(
+        'Brandon Minjae Lee',
+        '<strong>Brandon Minjae Lee</strong>'
+      );
 
-		<!-- Scripts -->
-		<script src="../assets/js/jquery.min.js"></script>
-		<script src="../assets/js/browser.min.js"></script>
-		<script src="../assets/js/breakpoints.min.js"></script>
-		<script src="../assets/js/util.js"></script>
-		<script src="../assets/js/main.js"></script>
-		<script src="../assets/js/publications.js"></script>
-		<script>
-			(function () {
-				var body = document.body;
-				var navbar = document.getElementById('navbar');
-				var header = document.getElementById('header');
+      var linkLabels = { pdf: 'PDF', arxiv: 'arXiv', code: 'Code', poster: 'Poster' };
+      var linksHtml = '';
+      if (pub.links) {
+        Object.keys(linkLabels).forEach(function (key) {
+          if (pub.links[key]) {
+            linksHtml += '<a href="' + escapeHtml(pub.links[key]) + '" target="_blank" rel="noopener noreferrer" class="action-chip">' + linkLabels[key] + '</a>';
+          }
+        });
+      }
 
-				/* ── 모바일: header를 navbar 높이만큼 아래로 ── */
-				function updateHeaderOffset() {
-					if (window.innerWidth <= 980) {
-						header.style.marginTop = navbar.offsetHeight + 'px';
-					} else {
-						header.style.marginTop = '';
-					}
-				}
-				updateHeaderOffset();
-				window.addEventListener('resize', updateHeaderOffset);
+      var figureHtml = pub.thumb
+        ? '<div class="paper-figure"><img src="../images/thumbs/' + escapeHtml(pub.thumb) + '" alt="' + escapeHtml(pub.title) + '" /></div>'
+        : '';
 
-				/* ── Fade-in + no-transition 해제 ── */
-				requestAnimationFrame(function () {
-					requestAnimationFrame(function () {
-						body.classList.remove('page-in', 'no-transition');
-					});
-				});
+      var html =
+        '<section class="swiss-section" style="padding-top:0;">' +
+          '<a href="../index.html#publications" class="back-link">← Back to Publications</a>' +
+          '<div class="pub-venue">' + escapeHtml(pub.venue) + ' · ' + escapeHtml(pub.year) + '</div>' +
+          '<h1 class="paper-h1">' + escapeHtml(pub.title) + '</h1>' +
+          '<p class="paper-authors">' + authorsHtml + '</p>' +
+          (linksHtml ? '<div class="pub-actions" style="margin-top:16px;">' + linksHtml + '</div>' : '') +
+          figureHtml +
+        '</section>';
 
-				/* ── bfcache 복원 시 page-out 제거 ── */
-				window.addEventListener('pageshow', function (e) {
-					if (e.persisted) {
-						body.classList.remove('page-out', 'page-in', 'no-transition');
-					}
-				});
+      var sectionNum = 1;
+      function nextIdx(label) {
+        var n = sectionNum < 10 ? '0' + sectionNum : String(sectionNum);
+        sectionNum++;
+        return n + ' / ' + label;
+      }
 
-				/* ── 뒤로가기: shrunk 저장 + scrollTarget 저장 + hash 없이 이동 ── */
-				document.addEventListener('click', function (e) {
-					var link = e.target.closest('a.back-link');
-					if (!link) return;
-					e.preventDefault();
-					var href = link.href;
-					var hashIdx = href.indexOf('#');
-					var hash = hashIdx !== -1 ? href.slice(hashIdx + 1) : null;
-					sessionStorage.setItem('transition', body.classList.contains('shrunk') ? 'shrunk' : 'normal');
-					if (hash) sessionStorage.setItem('scrollTarget', hash);
-					body.classList.add('page-out');
-					setTimeout(function () {
-						window.location.href = hashIdx !== -1 ? href.slice(0, hashIdx) : href;
-					}, 300);
-				});
+      if (pub.tldr) {
+        html +=
+          '<section class="swiss-section">' +
+            '<div class="swiss-grid">' +
+              '<div class="section-rail"><span class="section-index">' + nextIdx('TL;DR') + '</span></div>' +
+              '<div class="tldr-callout">' + escapeHtml(pub.tldr) + '</div>' +
+            '</div>' +
+          '</section>';
+      }
 
-				/* ── Render publication from URL ?id=xxx ── */
-				var id  = new URLSearchParams(window.location.search).get('id');
-				var pub = PUBLICATIONS.find(function (p) { return p.id === id; });
-				var section = document.getElementById('pub-content');
+      if (pub.abstract) {
+        html +=
+          '<section class="swiss-section">' +
+            '<div class="swiss-grid">' +
+              '<div class="section-rail"><span class="section-index">' + nextIdx('Abstract') + '</span></div>' +
+              '<p class="hero-bio" style="margin-top:0;">' + escapeHtml(pub.abstract) + '</p>' +
+            '</div>' +
+          '</section>';
+      }
 
-				if (!pub) {
-					document.getElementById('pub-not-found').style.display = '';
-					return;
-				}
+      if (pub.contributions && pub.contributions.length) {
+        var items = pub.contributions.map(function (c, i) {
+          var num = (i + 1) < 10 ? '0' + (i + 1) : String(i + 1);
+          return '<li class="contrib-item"><span class="contrib-num">' + num + '</span><span>' + escapeHtml(c) + '</span></li>';
+        }).join('');
+        html +=
+          '<section class="swiss-section">' +
+            '<div class="swiss-grid">' +
+              '<div class="section-rail"><span class="section-index">' + nextIdx('Contributions') + '</span></div>' +
+              '<ul class="contrib-list">' + items + '</ul>' +
+            '</div>' +
+          '</section>';
+      }
 
-				document.title = pub.title + ' — Brandon Minjae Lee';
+      if (pub.bibtex) {
+        html +=
+          '<section class="swiss-section">' +
+            '<div class="swiss-grid">' +
+              '<div class="section-rail"><span class="section-index">' + nextIdx('BibTeX') + '</span></div>' +
+              '<div class="pub-card">' +
+                '<div class="bib-header">' +
+                  '<span class="section-index">Citation</span>' +
+                  '<button id="copy-bib-btn" type="button" class="action-chip">Copy</button>' +
+                '</div>' +
+                '<pre class="bib-pre">' + escapeHtml(pub.bibtex) + '</pre>' +
+              '</div>' +
+            '</div>' +
+          '</section>';
+      }
 
-				var authorsHtml = pub.authors.replace(
-					'Brandon Minjae Lee',
-					'<strong>Brandon Minjae Lee</strong>'
-				);
+      container.innerHTML = html;
 
-				var linksHtml = '';
-				var linkLabels = { pdf: 'PDF', arxiv: 'arXiv', code: 'Code', poster: 'Poster' };
-				if (pub.links) {
-					Object.keys(linkLabels).forEach(function (key) {
-						if (pub.links[key]) {
-							linksHtml += '<a href="' + pub.links[key] + '" target="_blank">' + linkLabels[key] + '</a>';
-						}
-					});
-				}
-
-				var contributionsHtml = '';
-				if (pub.contributions && pub.contributions.length) {
-					contributionsHtml = '<h3>Key Contributions</h3><ul>'
-						+ pub.contributions.map(function (c) { return '<li>' + c + '</li>'; }).join('')
-						+ '</ul>';
-				}
-
-				var bibtexHtml = pub.bibtex
-					? '<h3>BibTeX</h3><pre>' + pub.bibtex.replace(/</g, '&lt;') + '</pre>'
-					: '';
-
-				var thumbHtml = pub.thumb
-					? '<img src="../images/thumbs/' + pub.thumb + '" alt="' + pub.title + '" style="width:100%;border-radius:4px;margin-bottom:2em;" />'
-					: '';
-
-				section.innerHTML =
-					'<a href="../index.html#publications" class="back-link">← Publications</a>'
-					+ '<header class="major"><h2>' + pub.title + '</h2></header>'
-					+ thumbHtml
-					+ '<div class="pub-meta">' + authorsHtml + '<br /><em>' + pub.venue + '</em> &nbsp;·&nbsp; ' + pub.year + '</div>'
-					+ (linksHtml ? '<div class="pub-links">' + linksHtml + '</div>' : '')
-					+ (pub.tldr ? '<div class="tldr"><strong>TL;DR</strong>' + pub.tldr + '</div>' : '')
-					+ (pub.abstract ? '<h3>Abstract</h3><p>' + pub.abstract + '</p>' : '')
-					+ contributionsHtml
-					+ bibtexHtml;
-			})();
-		</script>
-
-	</body>
+      var copyBtn = document.getElementById('copy-bib-btn');
+      if (copyBtn && pub.bibtex) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(pub.bibtex).then(function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+            }).catch(function () {});
+          }
+        });
+      }
+    })();
+  </script>
+</body>
 </html>
