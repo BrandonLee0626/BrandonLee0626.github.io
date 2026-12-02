@@ -436,10 +436,18 @@ button, input, textarea {
   flex-direction: column;
   justify-content: space-between;
   gap: 22px;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 200ms ease, background-color 200ms ease;
 }
 
-.pillar-card:hover {
+@media (hover: hover) and (pointer: fine) {
+  .pillar-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+}
+
+.pillar-card.is-active {
   background: var(--surface-hover);
   border-color: var(--border-strong);
 }
@@ -466,34 +474,24 @@ button, input, textarea {
   color: var(--fg-2);
 }
 
-/* Animated Monochrome Geometric SVGs (Pure Monochrome) */
+/* Animated Monochrome Geometric SVGs (Pure Monochrome — explicit origins for iOS Safari) */
 .ring-l, .ring-r, .ring-core {
   transition: transform 440ms var(--ease-spring), opacity 340ms ease, color 220ms ease;
 }
 .ring-core {
   opacity: 0.25;
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 20px 13px;
   transform: scale(0.7);
 }
-.card-merge:hover .ring-l { transform: translateX(5px); color: var(--fg) !important; }
-.card-merge:hover .ring-r { transform: translateX(-5px); }
-.card-merge:hover .ring-core { opacity: 1; transform: scale(1); }
 
 .dot-fade {
-  transform-box: fill-box;
-  transform-origin: center;
   transition: opacity 380ms ease, transform 420ms var(--ease-spring);
 }
 .dot-fade.d2 { transition-delay: 55ms; }
 .dot-fade.d3 { transition-delay: 110ms; }
-.card-unlearn:hover .dot-fade { opacity: 0.1; transform: scale(0.35); }
 .dot-keep {
-  transform-box: fill-box;
-  transform-origin: center;
   transition: transform 380ms var(--ease-spring);
 }
-.card-unlearn:hover .dot-keep { transform: scale(1.12); }
 
 .arm-upper {
   transform-origin: 10px 28px;
@@ -504,14 +502,34 @@ button, input, textarea {
   transition: transform 480ms var(--ease-spring);
 }
 .arm-target {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 32px 9px;
   opacity: 0.35;
   transition: opacity 360ms ease, transform 420ms var(--ease-spring), color 220ms ease;
 }
-.card-vla:hover .arm-upper { transform: rotate(-14deg); }
-.card-vla:hover .arm-lower { transform: rotate(22deg); }
-.card-vla:hover .arm-target { opacity: 1; transform: scale(1.18); color: var(--fg) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-merge:hover .ring-l { transform: translateX(5px); color: var(--fg) !important; }
+  .card-merge:hover .ring-r { transform: translateX(-5px); }
+  .card-merge:hover .ring-core { opacity: 1; transform: scale(1); }
+
+  .card-unlearn:hover .dot-fade { opacity: 0.1; transform: scale(0.35); }
+  .card-unlearn:hover .dot-keep { transform: scale(1.12); }
+
+  .card-vla:hover .arm-upper { transform: rotate(-14deg); }
+  .card-vla:hover .arm-lower { transform: rotate(22deg); }
+  .card-vla:hover .arm-target { opacity: 1; transform: scale(1.18); color: var(--fg) !important; }
+}
+
+.card-merge.is-active .ring-l { transform: translateX(5px); color: var(--fg) !important; }
+.card-merge.is-active .ring-r { transform: translateX(-5px); }
+.card-merge.is-active .ring-core { opacity: 1; transform: scale(1); }
+
+.card-unlearn.is-active .dot-fade { opacity: 0.1; transform: scale(0.35); }
+.card-unlearn.is-active .dot-keep { transform: scale(1.12); }
+
+.card-vla.is-active .arm-upper { transform: rotate(-14deg); }
+.card-vla.is-active .arm-lower { transform: rotate(22deg); }
+.card-vla.is-active .arm-target { opacity: 1; transform: scale(1.18); color: var(--fg) !important; }
 
 /* ── Subgroups & Gliding Row Lists (Flat, Zero Shadow) ── */
 .section-stack {
@@ -1093,7 +1111,21 @@ button, input, textarea {
   }
   .pillars-grid {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 32px;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .pillar-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 16px 18px;
+  }
+  .pillar-icon {
+    width: 44px;
+    height: 36px;
+    flex-shrink: 0;
+    justify-content: center;
   }
 }
 

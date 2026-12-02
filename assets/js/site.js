@@ -250,6 +250,31 @@
           pill.style.opacity = '0';
         });
       });
+    } else {
+      // ── Mobile / Touch: smooth scroll-in-view & tap animation for Research Focus cards ──
+      var pillarCards = Array.from(document.querySelectorAll('.pillar-card'));
+      if (pillarCards.length) {
+        var userTapped = false;
+        if ('IntersectionObserver' in window) {
+          var cardObserver = new IntersectionObserver(function (entries) {
+            if (userTapped) return;
+            entries.forEach(function (entry) {
+              entry.target.classList.toggle('is-active', entry.isIntersecting);
+            });
+          }, { rootMargin: '-32% 0px -32% 0px', threshold: 0.1 });
+          pillarCards.forEach(function (card) { cardObserver.observe(card); });
+        }
+
+        pillarCards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            var already = card.classList.contains('is-active');
+            userTapped = true;
+            pillarCards.forEach(function (c) { c.classList.remove('is-active'); });
+            if (!already) card.classList.add('is-active');
+            setTimeout(function () { userTapped = false; }, 1400);
+          });
+        });
+      }
     }
   });
 })();
